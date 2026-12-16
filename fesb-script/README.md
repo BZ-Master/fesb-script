@@ -1,35 +1,35 @@
-# React + TypeScript + Vite
+# FESB/Script
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Frontend (Vite + React + TypeScript + Tailwind CSS + DaisyUI) for sharing student scripts.
+All data lives in JSON files in `db/`, served by a small API that runs inside the Vite
+dev server (`vite` and `vite preview`) – see `server/api.ts`.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Demo accounts: `demo / demo123` (registered user), `admin / admin123` (administrator).
+
+## Structure
+
+```
+db/           JSON "database"
+  programs.json   study programmes → semesters → courses (edit this to change courses)
+  users.json      users (scrypt password hashes)
+  scripts.json    script metadata
+  sessions.json   login tokens
+  uploads/        uploaded .pdf/.docx/.pptx files
+server/       API middleware that reads/writes db/*.json
+components/   UI components
+context/      Auth and scripts state
+data/         Helpers over db/programs.json
+lib/          API client and validation helpers
+types/        Shared TypeScript types
+src/          App entry (main.tsx, App.tsx, index.css)
+```
+
+## Courses
+
+Courses are read from `db/programs.json`. A course can have an optional `code` field
+(`{ "id": "rac-s1-c1", "code": "...", "name": "..." }`); when present it is shown as "CODE · Name".

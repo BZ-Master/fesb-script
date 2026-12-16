@@ -1,2 +1,8 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+.scriptContainer{
+    display: flex;
+    margin: 1%;
+    justify-content: center;
+}

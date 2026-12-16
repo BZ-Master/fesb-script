@@ -1,0 +1,16 @@
+[
+  {
+    "id": "u-admin",
+    "username": "admin",
+    "email": "admin@fesb.hr",
+    "role": "admin",
+    "passwordHash": "639b2f42258e6f19945ab7eddec12a54:2b53f4206dd44fe7dc29f7df778bf0623979f6413569bbbb5c9bb3a83fa9997f330239b8cd4f116a6c95335660eb4b8816c4ded141553a7bbdc7096d777b45e3"
+  },
+  {
+    "id": "u-demo",
+    "username": "demo",
+    "email": "demo@fesb.hr",
+    "role": "user",
+    "passwordHash": "7d5070c2dd476a7ffa60415e751f1575:34a39cc193dffa89c30fbfe27ed20d5c8d006bef82e5d3a6cbc1e1019807906cfb987e5258b0907e63b370cbf5163ae5079ca267af02aec21b78f856d8290ee6"
+  }
+]

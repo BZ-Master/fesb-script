@@ -1,0 +1,178 @@
+[
+  {
+    "id": "rac",
+    "name": "Računarstvo (120)",
+    "semesters": [
+      {
+        "number": 1,
+        "courses": [
+          {
+            "id": "rac-s1-c1",
+            "name": "Elektrotehnika"
+          },
+          {
+            "id": "rac-s1-c2",
+            "name": "Engleski jezik 1"
+          },
+          {
+            "id": "rac-s1-c3",
+            "name": "Fizika 1"
+          },
+          {
+            "id": "rac-s1-c4",
+            "name": "Matematika 1"
+          },
+          {
+            "id": "rac-s1-c5",
+            "name": "Uvod u računala i programiranje"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "courses": [
+          {
+            "id": "rac-s2-c1",
+            "name": "Elektronika"
+          },
+          {
+            "id": "rac-s2-c2",
+            "name": "Engleski jezik 2"
+          },
+          {
+            "id": "rac-s2-c3",
+            "name": "Fizika 2"
+          },
+          {
+            "id": "rac-s2-c4",
+            "name": "Matematika 2"
+          },
+          {
+            "id": "rac-s2-c5",
+            "name": "Programiranje"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "courses": [
+          {
+            "id": "rac-s3-c1",
+            "name": "Diskretna matematika"
+          },
+          {
+            "id": "rac-s3-c2",
+            "name": "Diskretni sustavi i strukture"
+          },
+          {
+            "id": "rac-s3-c3",
+            "name": "Komunikacijske vještine"
+          },
+          {
+            "id": "rac-s3-c4",
+            "name": "Objektno orjentirano programiranje"
+          },
+          {
+            "id": "rac-s3-c5",
+            "name": "Praktikum"
+          },
+          {
+            "id": "rac-s3-c6",
+            "name": "Strukture podataka"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "courses": [
+          {
+            "id": "rac-s4-c1",
+            "name": "Algortimi"
+          },
+          {
+            "id": "rac-s4-c2",
+            "name": "Arhitektura digitalnih računala"
+          },
+          {
+            "id": "rac-s4-c3",
+            "name": "Baze podataka"
+          },
+          {
+            "id": "rac-s4-c4",
+            "name": "Signali i sustavi"
+          },
+          {
+            "id": "rac-s4-c5",
+            "name": "Vjerojatnost i statistika"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "courses": [
+          {
+            "id": "rac-s5-c1",
+            "name": "Komunikacijski sustavi i protokoli"
+          },
+          {
+            "id": "rac-s5-c2",
+            "name": "Operacijski sustavi"
+          },
+          {
+            "id": "rac-s5-c3",
+            "name": "Programiranje za UNIX"
+          },
+          {
+            "id": "rac-s5-c4",
+            "name": "Programiranje za internet"
+          },
+          {
+            "id": "rac-s5-c5",
+            "name": "Programsko inženjerstvo"
+          },
+          {
+            "id": "rac-s5-c6",
+            "name": "Računalne mreže"
+          },
+          {
+            "id": "rac-s5-c7",
+            "name": "Teorija informacija"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "courses": [
+          {
+            "id": "rac-s6-c1",
+            "name": "Obrada signala"
+          },
+          {
+            "id": "rac-s6-c2",
+            "name": "Osnove ugradbenih računalnih sustava"
+          },
+          {
+            "id": "rac-s6-c3",
+            "name": "Poslovna informatika"
+          },
+          {
+            "id": "rac-s6-c4",
+            "name": "Projektiranje informacijskih sustava"
+          },
+          {
+            "id": "rac-s6-c5",
+            "name": "Stručna praksa"
+          },
+          {
+            "id": "rac-s6-c6",
+            "name": "Uvod u bežične komunikacije"
+          },
+          {
+            "id": "rac-s6-c7",
+            "name": "Uvod u distribuirane informacijske sustave"
+          }
+        ]
+      }
+    ]
+  }
+]
