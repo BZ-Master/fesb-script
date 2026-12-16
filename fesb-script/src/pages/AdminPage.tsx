@@ -158,7 +158,7 @@ function UsersTab() {
   return (
     <div className="bg-base-100 border-base-300 rounded-box overflow-x-auto border">
       <table className="table">
-        <thead><tr><th>Korisnik</th><th className="hidden sm:table-cell">Registriran</th><th>Skripti</th><th className="hidden sm:table-cell">Komentara</th><th>Administrator</th><th /></tr></thead>
+        <thead><tr><th>Korisnik</th><th className="hidden sm:table-cell">Registriran</th><th>Skripte</th><th className="hidden sm:table-cell">Komentari</th><th>Administrator</th><th /></tr></thead>
         <tbody>
           {r.data!.map((u) => (
             <tr key={u.id}>
@@ -239,7 +239,7 @@ function CatalogTab() {
           <div key={d.code} className="bg-base-100 border-base-300 rounded-box border p-5">
             <div className="mb-3 flex items-center justify-between">
               <h3 className="font-bold">{d.name} <span className="text-base-content/50 text-sm font-normal">(kod {d.code})</span></h3>
-              <button className="btn btn-ghost btn-xs text-error" onClick={() => ask({ title: 'Obrisati smjer?', body: `Smjer „${d.name}” i svi njegovi kolegiji bit će obrisani. Moguće samo ako nema skripti.`, run: async () => { await api.deleteDegree(d.code); toast.success('Smjer je obrisan.'); r.reload() } })}>
+              <button className="btn btn-ghost btn-xs text-error" aria-label={`Obriši smjer ${d.name}`} onClick={() => ask({ title: 'Obrisati smjer?', body: `Smjer „${d.name}” i svi njegovi kolegiji bit će obrisani. Moguće samo ako nema skripti.`, run: async () => { await api.deleteDegree(d.code); toast.success('Smjer je obrisan.'); r.reload() } })}>
                 <Icon name="trash" className="h-4 w-4" />
               </button>
             </div>

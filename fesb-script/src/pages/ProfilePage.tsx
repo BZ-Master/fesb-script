@@ -5,7 +5,7 @@ import { api } from '../api/client'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import { useAsync } from '../lib/useAsync'
-import { formatDate } from '../lib/format'
+import { formatDate, plural } from '../lib/format'
 import ScriptCard from '../components/ScriptCard'
 import { EmptyState, ErrorState, Spinner } from '../components/ui'
 
@@ -112,11 +112,11 @@ export default function ProfilePage() {
         {p && (
           <dl className="grid grid-cols-3 gap-4 text-center">
             {[
-              ['Skripti', p.stats.scripts],
-              ['Preuzimanja', p.stats.downloads],
-              ['Komentara', p.stats.comments],
-            ].map(([l, v]) => (
-              <div key={l}>
+              [plural(p.stats.scripts, 'skripta', 'skripte', 'skripti'), p.stats.scripts],
+              [plural(p.stats.downloads, 'preuzimanje', 'preuzimanja', 'preuzimanja'), p.stats.downloads],
+              [plural(p.stats.comments, 'komentar', 'komentara', 'komentara'), p.stats.comments],
+            ].map(([l, v], i) => (
+              <div key={i}>
                 <dd className="text-2xl font-extrabold">{v}</dd>
                 <dt className="text-base-content/60 text-xs">{l}</dt>
               </div>

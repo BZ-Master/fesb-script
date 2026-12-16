@@ -5,7 +5,8 @@
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "tsc",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
     "start": "node dist/index.js",
     "db:dev": "pglite-server --db=./.pgdata --port=5433 --max-connections=10",
     "db:migrate": "prisma migrate deploy",

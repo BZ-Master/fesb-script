@@ -47,7 +47,7 @@ const tiny = (content: string) => Buffer.from(`%PDF-1.4\n% ${content}\n%%EOF\n`,
 function scriptForm(fields: Record<string, string>, file?: { name: string; data: Buffer }) {
   const fd = new FormData();
   for (const [k, v] of Object.entries(fields)) fd.append(k, v);
-  if (file) fd.append('file', new Blob([file.data]), file.name);
+  if (file) fd.append('file', new Blob([new Uint8Array(file.data)]), file.name);
   return fd;
 }
 
