@@ -5,10 +5,9 @@
  */
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcrypt';
-import crypto from 'crypto';
 import dotenv from 'dotenv';
-import fs from 'fs';
-import path from 'path';
+
+import { ensureStorage, storeFile } from '../src/lib/files';
 
 dotenv.config();
 const prisma = new PrismaClient();
@@ -173,13 +172,10 @@ async function seedDemo(adminId: number | null) {
     { t: 'Algoritmi i strukture podataka – pitanja za usmeni', d: 'Popis čestih pitanja s usmenog ispita i kratki odgovori: sortiranja, stabla, grafovi i složenost.', c: [110, 3, 'Algoritmi i strukture podataka'], u: 2, dl: 55 },
   ];
 
-  const uploadDir = path.resolve(process.env.UPLOAD_DIR || path.join(process.cwd(), 'uploads'));
-  fs.mkdirSync(uploadDir, { recursive: true });
-
   for (const [i, s] of demo.entries()) {
     const buf = makePdf([s.t, '', ...s.d.match(/.{1,80}(\s|$)/g)!.map((l) => l.trim()), '', 'Demo materijal - FESB/SCRIPT']);
-    const directory = `${Date.now()}-${crypto.randomBytes(8).toString('hex')}.pdf`;
-    fs.writeFileSync(path.join(uploadDir, directory), buf);
+    const fileName = `${s.t.replace(/[^\p{L}\p{N} _-]+/gu, '').trim().replace(/\s+/g, '_')}.pdf`;
+    const stored = await storeFile(buf, fileName); // Supabase Storage ili lokalna mapa
     const created = await prisma.script.create({
       data: {
         title: s.t,
@@ -188,14 +184,7 @@ async function seedDemo(adminId: number | null) {
         uploadDate: new Date(Date.now() - (demo.length - i) * 86400000 * 3),
         courseId: await course(...(s.c as [number, number, string])),
         userId: users[s.u].id,
-        file: {
-          create: {
-            fileName: `${s.t.replace(/[^\p{L}\p{N} _-]+/gu, '').trim().replace(/\s+/g, '_')}.pdf`,
-            directory,
-            size: BigInt(buf.length),
-            format: 'pdf',
-          },
-        },
+        file: { create: stored },
       },
     });
     // Ocjene i komentari ostalih demo korisnika
@@ -219,6 +208,7 @@ async function seedDemo(adminId: number | null) {
 }
 
 async function main() {
+  await ensureStorage();
   await seedCatalog();
   const admin = await seedAdmin();
   await seedDemo(admin?.id ?? null);

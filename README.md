@@ -10,7 +10,7 @@ Materijali mogu biti skripte, prezentacije, zbirke zadataka i drugi materijali z
 | `fesb-script/` | Klijent – React + TypeScript + Vite, Tailwind CSS + daisyUI (jednostranična aplikacija) |
 | `backend/` | Poslužitelj – Node.js + Express + TypeScript, Prisma ORM, PostgreSQL |
 | `backend/prisma/schema.prisma` | Model baze prema dokumentu *Okvir za modeliranje* (User, Degree, Course, Script, File, FavoriteScript, Rating, Comment) |
-| `backend/uploads/` | Pohrana učitanih datoteka (ne ide na GitHub) |
+| Supabase Storage (spremnik `skripte`) | Pohrana učitanih datoteka; bez `SUPABASE_URL`/`SUPABASE_SERVICE_KEY` u `.env` koristi se lokalna mapa `backend/uploads/` |
 | `backend/tests/api.test.ts` | Automatski test API-ja za zahtjeve FZ-01 – FZ-19 |
 
 ## Pokretanje (razvoj)

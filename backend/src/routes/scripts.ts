@@ -1,6 +1,5 @@
 // Modul za upravljanje skriptama + ocjenjivanje, favoriti i komentari vezani uz skriptu.
 import { Router } from 'express';
-import fs from 'fs';
 import { Prisma } from '@prisma/client';
 import { prisma } from '../lib/prisma.js';
 import {
@@ -12,7 +11,7 @@ import {
   toId,
   wrap,
 } from '../lib/http.js';
-import { acceptUploadedFile, MIME_TYPES, removeStoredFile, StoredFile, storedFilePath, upload } from '../lib/files.js';
+import { acceptUploadedFile, removeStoredFile, sendStoredFile, StoredFile, upload } from '../lib/files.js';
 import { ratingFor, ratingStats, scriptInclude, serializeScript, serializeScripts } from '../lib/scripts.js';
 import { AuthRequest, canManage, optionalAuth, requireAuth } from '../middlewares/auth.js';
 import { serializeComment } from './comments.js';
@@ -151,13 +150,12 @@ router.post(
   requireAuth,
   upload.single('file'),
   wrap<AuthRequest>(async (req, res) => {
-    let stored: StoredFile | null = null;
+    if (!req.file) throw badRequest('Odaberite datoteku (.pdf, .docx ili .pptx, najviše 10 MB).');
+    // Najprije provjera polja, pa tek onda spremanje datoteke u pohranu.
+    const fields = readScriptFields(req.body);
+    await assertCourseExists(fields.courseId);
+    const stored = await acceptUploadedFile(req.file);
     try {
-      if (!req.file) throw badRequest('Odaberite datoteku (.pdf, .docx ili .pptx, najviše 10 MB).');
-      stored = acceptUploadedFile(req.file);
-      const fields = readScriptFields(req.body);
-      await assertCourseExists(fields.courseId);
-
       // Script i File spremaju se u jednoj transakciji (okvir za modeliranje, 3.4.2).
       const script = await prisma.script.create({
         data: { ...fields, userId: req.user!.id, file: { create: stored } },
@@ -165,7 +163,7 @@ router.post(
       });
       res.status(201).json(serializeScript(script, req.user, { avg: null, count: 0 }, false));
     } catch (err) {
-      if (req.file) removeStoredFile(req.file.filename);
+      removeStoredFile(stored.directory);
       throw err;
     }
   }),
@@ -185,12 +183,11 @@ router.put(
   requireAuth,
   upload.single('file'),
   wrap<AuthRequest>(async (req, res) => {
+    const existing = await loadOwnedScript(req);
+    const fields = readScriptFields(req.body);
+    await assertCourseExists(fields.courseId);
+    const stored: StoredFile | null = req.file ? await acceptUploadedFile(req.file) : null;
     try {
-      const existing = await loadOwnedScript(req);
-      const fields = readScriptFields(req.body);
-      await assertCourseExists(fields.courseId);
-      const stored = req.file ? acceptUploadedFile(req.file) : null;
-
       const script = await prisma.script.update({
         where: { id: existing.id },
         data: {
@@ -206,7 +203,7 @@ router.put(
       });
       res.json(serializeScript(script, req.user, await ratingFor(script.id), !!fav));
     } catch (err) {
-      if (req.file) removeStoredFile(req.file.filename);
+      if (stored) removeStoredFile(stored.directory);
       throw err;
     }
   }),
@@ -234,14 +231,13 @@ router.get(
     const id = requireId(req.params.id, 'ID skripte');
     const file = await prisma.file.findUnique({ where: { scriptId: id } });
     if (!file) throw notFound('Skripta ili njezina datoteka ne postoji.');
-    const fullPath = storedFilePath(file.directory);
-    if (!fs.existsSync(fullPath)) throw notFound('Datoteka nije pronađena u pohrani.');
-
-    // Atomarno povećanje brojača u bazi (UPDATE ... SET n = n + 1).
+    // Atomarno povećanje brojača u bazi (UPDATE ... SET n = n + 1) prije isporuke,
+    // a ako datoteke nema u pohrani, povećanje se poništava (NZ-09).
     await prisma.script.update({ where: { id }, data: { downloads: { increment: 1 } } });
-
-    res.setHeader('Content-Type', MIME_TYPES[file.format] ?? 'application/octet-stream');
-    res.download(fullPath, file.fileName);
+    if (!(await sendStoredFile(res, file))) {
+      await prisma.script.update({ where: { id }, data: { downloads: { decrement: 1 } } });
+      throw notFound('Datoteka nije pronađena u pohrani.');
+    }
   }),
 );
 

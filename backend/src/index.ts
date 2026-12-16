@@ -5,6 +5,7 @@ import path from 'path';
 import multer from 'multer';
 import { config } from './config.js';
 import { HttpError } from './lib/http.js';
+import { ensureStorage, storageName } from './lib/files.js';
 import authRoutes from './routes/auth.js';
 import courseRoutes from './routes/courses.js';
 import scriptRoutes from './routes/scripts.js';
@@ -71,6 +72,11 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   res.status(500).json({ error: 'Došlo je do greške na poslužitelju. Pokušajte ponovno.' });
 });
 
-app.listen(config.port, () => {
-  console.log(`FESB/SCRIPT poslužitelj pokrenut na http://localhost:${config.port}`);
-});
+ensureStorage()
+  .catch((e) => console.error(`[upozorenje] ${(e as Error).message}`))
+  .finally(() => {
+    app.listen(config.port, () => {
+      console.log(`FESB/SCRIPT poslužitelj pokrenut na http://localhost:${config.port}`);
+      console.log(`Pohrana datoteka: ${storageName}`);
+    });
+  });
