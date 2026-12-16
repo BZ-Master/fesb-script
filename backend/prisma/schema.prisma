@@ -1,43 +1,117 @@
+// Model baze podataka prema dokumentu "Okvir za modeliranje" (tablica 3.1).
+// Nazivi tablica i stupaca u bazi odgovaraju dokumentu (user_id, degree_code ...).
+
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  name      String
-  password  String
-  createdAt DateTime @default(now())
+  id        Int      @id @default(autoincrement()) @map("user_id")
+  username  String   @unique @db.VarChar(50)
+  email     String   @unique @db.VarChar(255)
+  password  String   @db.VarChar(255) // bcrypt hash, nikad čista lozinka
+  admin     Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
   scripts   Script[]
+  favorites FavoriteScript[]
+  ratings   Rating[]
+  comments  Comment[]
+
+  @@map("user")
+}
+
+model Degree {
+  code    Int      @id @map("degree_code")
+  name    String   @map("degree_name") @db.VarChar(255)
+  courses Course[]
+
+  @@map("degree")
 }
 
 model Course {
-  id       Int      @id @default(autoincrement())
-  name     String
-  code     String?  @unique
-  year     Int
-  semester Int
-  study    String
-  scripts  Script[]
+  id         Int      @id @default(autoincrement()) @map("course_id")
+  name       String   @map("course_name") @db.VarChar(255)
+  semester   Int
+  degreeCode Int      @map("degree_code")
+  degree     Degree   @relation(fields: [degreeCode], references: [code], onDelete: Cascade)
+  scripts    Script[]
+
+  @@unique([degreeCode, semester, name])
+  @@map("course")
 }
 
 model Script {
-  id          Int      @id @default(autoincrement())
-  title       String
-  description String?
-  fileUrl     String
-  fileName    String
-  downloads   Int      @default(0)
-  createdAt   DateTime @default(now())
+  id          Int      @id @default(autoincrement()) @map("script_id")
+  title       String   @db.VarChar(255)
+  uploadDate  DateTime @default(now()) @map("upload_date")
+  description String
+  downloads   Int      @default(0) @map("number_of_downloads")
+  courseId    Int      @map("course_id")
+  userId      Int      @map("user_id")
 
-  authorId    Int
-  author      User     @relation(fields: [authorId], references: [id])
+  course    Course           @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  author    User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  file      File?
+  favorites FavoriteScript[]
+  ratings   Rating[]
+  comments  Comment[]
 
-  courseId    Int
-  course      Course   @relation(fields: [courseId], references: [id])
+  @@index([courseId])
+  @@index([userId])
+  @@map("script")
+}
+
+model File {
+  id        Int    @id @default(autoincrement()) @map("file_id")
+  fileName  String @map("file_name") @db.VarChar(255) // izvorni naziv datoteke
+  directory String @map("file_directory") @db.VarChar(500) // naziv datoteke u pohrani (uploads/)
+  size      BigInt @map("file_size")
+  format    String @db.VarChar(10)
+  scriptId  Int    @unique @map("script_id")
+  script    Script @relation(fields: [scriptId], references: [id], onDelete: Cascade)
+
+  @@map("file")
+}
+
+model FavoriteScript {
+  userId    Int      @map("user_id")
+  scriptId  Int      @map("script_id")
+  dateAdded DateTime @default(now()) @map("date_added")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  script    Script   @relation(fields: [scriptId], references: [id], onDelete: Cascade)
+
+  @@id([userId, scriptId])
+  @@map("favorite_script")
+}
+
+model Rating {
+  id       Int    @id @default(autoincrement()) @map("rating_id")
+  value    Int // 1 – 5, provjerava se u bazi (CHECK) i na poslužitelju
+  userId   Int    @map("user_id")
+  scriptId Int    @map("script_id")
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  script   Script @relation(fields: [scriptId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, scriptId]) // jedna ocjena po korisniku za svaku skriptu
+  @@map("rating")
+}
+
+model Comment {
+  id          Int       @id @default(autoincrement()) @map("comment_id")
+  text        String
+  publishDate DateTime  @default(now()) @map("publish_date")
+  editDate    DateTime? @map("edit_date")
+  userId      Int       @map("user_id")
+  scriptId    Int       @map("script_id")
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  script      Script    @relation(fields: [scriptId], references: [id], onDelete: Cascade)
+
+  @@index([scriptId])
+  @@map("comment")
 }

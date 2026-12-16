@@ -6,3 +6,4 @@ uploads/*
 /src/generated/prisma
 prisma/dev.db
 prisma/dev.db-journal
+.pgdata
