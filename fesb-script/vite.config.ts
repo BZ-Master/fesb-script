@@ -12,6 +12,12 @@ export default defineConfig({
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
-    tailwindcss()
+    tailwindcss(),
   ],
+  server: {
+    // Za vrijeme razvoja zahtjevi na /api idu na backend (npm run dev u mapi backend).
+    proxy: {
+      '/api': 'http://localhost:5000',
+    },
+  },
 })
