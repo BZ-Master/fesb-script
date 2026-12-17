@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String
+  password  String
+  createdAt DateTime @default(now())
+  scripts   Script[]
+}
+
+model Course {
+  id       Int      @id @default(autoincrement())
+  name     String
+  code     String?  @unique
+  year     Int
+  semester Int
+  study    String
+  scripts  Script[]
+}
+
+model Script {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  fileUrl     String
+  fileName    String
+  downloads   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  authorId    Int
+  author      User     @relation(fields: [authorId], references: [id])
+
+  courseId    Int
+  course      Course   @relation(fields: [courseId], references: [id])
+}
