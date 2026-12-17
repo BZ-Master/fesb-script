@@ -3,7 +3,7 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
-import { Wordmark } from '../components/Navbar'
+import { FesbLogo, Wordmark } from '../components/Navbar'
 import { Icon } from '../components/Icon'
 
 function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
@@ -11,6 +11,7 @@ function AuthShell({ title, subtitle, children }: { title: string; subtitle: str
     <div className="grid min-h-screen lg:grid-cols-2">
       <aside className="bg-base-100 border-base-300 relative hidden flex-col justify-between overflow-hidden border-r p-12 lg:flex">
         <div>
+          <FesbLogo className="mb-8 h-14" />
           <p className="text-primary text-xs font-bold tracking-[0.2em] uppercase">Fakultet elektrotehnike, strojarstva i brodogradnje</p>
           <Wordmark className="mt-6 block text-5xl" />
           <p className="text-base-content/70 mt-4 max-w-md text-lg">
@@ -39,6 +40,7 @@ function AuthShell({ title, subtitle, children }: { title: string; subtitle: str
       <section className="flex items-center justify-center p-6 sm:p-12">
         <div className="w-full max-w-sm">
           <Link to="/" className="mb-8 block lg:hidden">
+            <FesbLogo className="mb-4 h-10" />
             <Wordmark className="text-3xl" />
           </Link>
           <h1 className="text-2xl font-extrabold">{title}</h1>

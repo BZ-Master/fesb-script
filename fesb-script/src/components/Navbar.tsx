@@ -3,6 +3,11 @@ import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import { Icon } from './Icon'
 
+/** Službeni logo FESB-a (public/fesb-logo.png). */
+export function FesbLogo({ className = 'h-8' }: { className?: string }) {
+  return <img src="/fesb-logo.png" alt="FESB – Fakultet elektrotehnike, strojarstva i brodogradnje" className={`w-auto ${className}`} />
+}
+
 export function Wordmark({ className = 'text-xl' }: { className?: string }) {
   return (
     <span className={`font-extrabold tracking-tight ${className}`}>
@@ -43,7 +48,9 @@ export default function Navbar() {
               {user?.admin && <li><Link to="/admin" onClick={closeMenu}><Icon name="shield" className="h-4 w-4" />Administracija</Link></li>}
             </ul>
           </div>
-          <Link to="/" className="px-2" aria-label="FESB/SCRIPT – početna">
+          <Link to="/" className="flex items-center gap-3 px-2" aria-label="FESB/SCRIPT – početna">
+            <FesbLogo className="hidden h-8 sm:block" />
+            <span className="bg-base-300 hidden h-7 w-px sm:block" aria-hidden="true" />
             <Wordmark />
           </Link>
         </div>
