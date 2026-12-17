@@ -82,19 +82,19 @@ export default function HomePage() {
   return (
     <div className="space-y-10">
       {/* Uvod i pretraga */}
-      <section className="bg-primary text-primary-content rounded-box relative overflow-hidden px-6 py-10 sm:px-10">
-        <div className="bg-secondary/20 pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full blur-3xl" />
-        <p className="text-secondary text-xs font-bold tracking-[0.2em] uppercase">
+      <section className="bg-base-100 border-base-300 rounded-box relative overflow-hidden border px-6 py-10 shadow-sm sm:px-10">
+        <div className="bg-primary/10 pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full blur-3xl" />
+        <p className="text-primary text-xs font-bold tracking-[0.2em] uppercase">
           {user ? `Dobro došli, ${user.username}` : 'Pregledavate kao gost'}
         </p>
         <h1 className="mt-2 max-w-2xl text-3xl leading-tight font-extrabold sm:text-4xl">
           Pronađi skriptu za sljedeći kolokvij
         </h1>
-        <p className="text-primary-content/80 mt-2 max-w-xl">
+        <p className="text-base-content/70 mt-2 max-w-xl">
           Skripte, riješeni kolokviji i zbirke zadataka koje dijele studenti FESB-a.
         </p>
         <form onSubmit={onSearch} className="mt-6 flex max-w-xl gap-2" role="search">
-          <label className="input text-base-content w-full">
+          <label className="input w-full">
             <Icon name="search" className="h-4 w-4 opacity-60" />
             <input
               type="search"
@@ -104,11 +104,11 @@ export default function HomePage() {
               aria-label="Pretraži skripte"
             />
           </label>
-          <button className="btn btn-secondary">Traži</button>
+          <button className="btn btn-primary">Traži</button>
         </form>
         {!user && (
-          <p className="text-primary-content/80 mt-4 text-sm">
-            <Link to="/prijava" className="text-secondary font-semibold underline">Prijavite se</Link> kako biste učitavali,
+          <p className="text-base-content/70 mt-4 text-sm">
+            <Link to="/prijava" className="link link-primary font-semibold">Prijavite se</Link> kako biste učitavali,
             ocjenjivali i komentirali skripte.
           </p>
         )}
@@ -139,7 +139,7 @@ export default function HomePage() {
           <h2 className="text-xl font-bold">Najpreuzimanije</h2>
           {popular.data?.items.map((s, i) => (
             <Link key={s.id} to={`/skripte/${s.id}`} className="bg-base-100 border-base-300 rounded-box flex gap-3 border p-4 hover:shadow-sm">
-              <span className="text-secondary text-2xl font-extrabold">{i + 1}</span>
+              <span className="text-primary text-2xl font-extrabold">{i + 1}</span>
               <span className="min-w-0">
                 <span className="block truncate font-semibold">{s.title}</span>
                 <span className="text-base-content/60 text-sm">

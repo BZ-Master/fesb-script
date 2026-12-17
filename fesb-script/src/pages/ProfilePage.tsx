@@ -98,14 +98,14 @@ export default function ProfilePage() {
   return (
     <div className="space-y-6">
       <section className="bg-base-100 border-base-300 rounded-box flex flex-col gap-6 border p-6 sm:flex-row sm:items-center">
-        <span className="bg-primary text-secondary grid h-20 w-20 shrink-0 place-items-center rounded-full text-3xl font-extrabold uppercase">
+        <span className="bg-neutral text-neutral-content grid h-20 w-20 shrink-0 place-items-center rounded-full text-3xl font-extrabold uppercase">
           {user!.username[0]}
         </span>
         <div className="flex-1">
           <h1 className="text-2xl font-extrabold">{user!.username}</h1>
           <p className="text-base-content/70">{user!.email}</p>
           <p className="text-base-content/60 mt-1 text-sm">
-            {user!.admin ? <span className="badge badge-secondary badge-sm mr-2">Administrator</span> : <span className="badge badge-ghost badge-sm mr-2">Registrirani korisnik</span>}
+            {user!.admin ? <span className="badge badge-primary badge-sm mr-2">Administrator</span> : <span className="badge badge-ghost badge-sm mr-2">Registrirani korisnik</span>}
             {p && <>član od {formatDate(p.createdAt)}</>}
           </p>
         </div>

@@ -13,7 +13,7 @@ export function StarsDisplay({ value, size = 'h-4 w-4' }: { value: number | null
           <span key={i} className="relative inline-block">
             <Icon name="star" className={`${size} text-base-300`} filled />
             <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
-              <Icon name="star" className={`${size} text-secondary`} filled />
+              <Icon name="star" className={`${size} text-warning`} filled />
             </span>
           </span>
         )
@@ -52,7 +52,7 @@ export function StarInput({
             onBlur={() => setHover(null)}
             onClick={() => onChange(i)}
           >
-            <Icon name="star" filled className={`h-7 w-7 ${i <= shown ? 'text-secondary' : 'text-base-300'}`} />
+            <Icon name="star" filled className={`h-7 w-7 ${i <= shown ? 'text-warning' : 'text-base-300'}`} />
           </button>
         ))}
       </div>

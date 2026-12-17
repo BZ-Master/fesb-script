@@ -169,7 +169,7 @@ function UsersTab() {
               <td>
                 <input
                   type="checkbox"
-                  className="toggle toggle-secondary toggle-sm"
+                  className="toggle toggle-primary toggle-sm"
                   checked={u.admin}
                   disabled={u.id === me?.id}
                   onChange={(e) => toggleAdmin(u.id, e.target.checked)}

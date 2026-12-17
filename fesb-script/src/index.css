@@ -3,47 +3,43 @@
   themes: false;
 }
 
-/* Boje iz vizualnog identiteta projekta (prezentacije): tamnoplava #13223a i žuta #f5b83d */
+/* Boje i zaobljenja preuzeti iz zadane daisyUI teme "light" (verzija frontenda s grane main) */
 @plugin "daisyui/theme" {
   name: "fesb";
   default: true;
   color-scheme: light;
 
-  --color-base-100: #ffffff;
-  --color-base-200: #f4f3ee;
-  --color-base-300: #e3e1d8;
-  --color-base-content: #13223a;
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(98% 0 0);
+  --color-base-300: oklch(95% 0 0);
+  --color-base-content: oklch(21% 0.006 285.885);
 
-  --color-primary: #13223a;
-  --color-primary-content: #ffffff;
-  --color-secondary: #f5b83d;
-  --color-secondary-content: #13223a;
-  --color-accent: #a8650c;
-  --color-accent-content: #ffffff;
-  --color-neutral: #1d2f4d;
-  --color-neutral-content: #f4f3ee;
+  --color-primary: oklch(45% 0.24 277.023);
+  --color-primary-content: oklch(93% 0.034 272.788);
+  --color-secondary: oklch(58% 0.2 277.023);
+  --color-secondary-content: oklch(98% 0.01 277);
+  --color-accent: oklch(45% 0.24 277.023);
+  --color-accent-content: oklch(93% 0.034 272.788);
+  --color-neutral: oklch(14% 0.005 285.823);
+  --color-neutral-content: oklch(92% 0.004 286.32);
 
-  --color-info: #2563eb;
-  --color-info-content: #ffffff;
-  --color-success: #15803d;
-  --color-success-content: #ffffff;
-  --color-warning: #d97706;
-  --color-warning-content: #ffffff;
-  --color-error: #c2410c;
-  --color-error-content: #ffffff;
+  --color-info: oklch(74% 0.16 232.661);
+  --color-info-content: oklch(29% 0.066 243.157);
+  --color-success: oklch(76% 0.177 163.223);
+  --color-success-content: oklch(37% 0.077 168.94);
+  --color-warning: oklch(82% 0.189 84.429);
+  --color-warning-content: oklch(41% 0.112 45.904);
+  --color-error: oklch(71% 0.194 13.428);
+  --color-error-content: oklch(27% 0.105 12.094);
 
   --radius-selector: 0.5rem;
-  --radius-field: 0.5rem;
-  --radius-box: 0.875rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
-  --depth: 0;
+  --depth: 1;
   --noise: 0;
-}
-
-@theme {
-  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 html,
@@ -58,10 +54,10 @@ body {
 
 /* Vidljiv fokus za tipkovnicu (pristupačnost) */
 :focus-visible {
-  outline: 2px solid var(--color-secondary);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
 .wordmark-slash {
-  color: var(--color-secondary);
+  color: var(--color-primary);
 }

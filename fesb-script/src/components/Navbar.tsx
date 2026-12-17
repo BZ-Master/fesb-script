@@ -12,7 +12,7 @@ export function Wordmark({ className = 'text-xl' }: { className?: string }) {
 }
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
-  `btn btn-ghost btn-sm font-medium text-primary-content hover:bg-white/10 ${isActive ? 'bg-white/15' : ''}`
+  `btn btn-ghost btn-sm font-medium ${isActive ? 'bg-base-200 text-primary' : ''}`
 
 export default function Navbar() {
   const { user, logout } = useAuth()
@@ -28,12 +28,12 @@ export default function Navbar() {
   const closeMenu = () => (document.activeElement as HTMLElement | null)?.blur()
 
   return (
-    <header className="bg-primary text-primary-content sticky top-0 z-40 shadow-md">
+    <header className="bg-base-100 text-base-content sticky top-0 z-40 shadow-sm">
       <nav className="navbar mx-auto max-w-6xl px-2 sm:px-4" aria-label="Glavna navigacija">
         <div className="navbar-start gap-1">
           {/* Mobilni izbornik */}
           <div className="dropdown md:hidden">
-            <button tabIndex={0} className="btn btn-ghost btn-circle text-primary-content" aria-label="Izbornik">
+            <button tabIndex={0} className="btn btn-ghost btn-circle" aria-label="Izbornik">
               <Icon name="menu" />
             </button>
             <ul tabIndex={0} className="menu dropdown-content bg-base-100 text-base-content rounded-box z-50 mt-3 w-56 p-2 shadow-lg">
@@ -57,13 +57,13 @@ export default function Navbar() {
         <div className="navbar-end gap-2">
           {user ? (
             <>
-              <Link to="/skripte/nova" className="btn btn-secondary btn-sm hidden sm:inline-flex">
+              <Link to="/skripte/nova" className="btn btn-primary btn-sm hidden sm:inline-flex">
                 <Icon name="upload" className="h-4 w-4" />
                 Učitaj
               </Link>
               <div className="dropdown dropdown-end">
-                <button tabIndex={0} className="btn btn-ghost btn-sm text-primary-content gap-2 normal-case" aria-label="Korisnički izbornik">
-                  <span className="bg-secondary text-secondary-content grid h-7 w-7 place-items-center rounded-full text-sm font-bold uppercase">
+                <button tabIndex={0} className="btn btn-ghost btn-sm gap-2 normal-case" aria-label="Korisnički izbornik">
+                  <span className="bg-neutral text-neutral-content grid h-7 w-7 place-items-center rounded-full text-sm font-bold uppercase">
                     {user.username[0]}
                   </span>
                   <span className="hidden max-w-32 truncate sm:inline">{user.username}</span>
@@ -80,8 +80,8 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Link to="/prijava" className="btn btn-ghost btn-sm text-primary-content">Prijava</Link>
-              <Link to="/registracija" className="btn btn-secondary btn-sm">Registracija</Link>
+              <Link to="/prijava" className="btn btn-ghost btn-sm">Prijava</Link>
+              <Link to="/registracija" className="btn btn-primary btn-sm">Registracija</Link>
             </>
           )}
         </div>

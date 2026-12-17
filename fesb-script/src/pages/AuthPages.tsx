@@ -9,11 +9,11 @@ import { Icon } from '../components/Icon'
 function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <aside className="bg-primary text-primary-content relative hidden flex-col justify-between overflow-hidden p-12 lg:flex">
+      <aside className="bg-base-100 border-base-300 relative hidden flex-col justify-between overflow-hidden border-r p-12 lg:flex">
         <div>
-          <p className="text-secondary text-xs font-bold tracking-[0.2em] uppercase">Fakultet elektrotehnike, strojarstva i brodogradnje</p>
+          <p className="text-primary text-xs font-bold tracking-[0.2em] uppercase">Fakultet elektrotehnike, strojarstva i brodogradnje</p>
           <Wordmark className="mt-6 block text-5xl" />
-          <p className="text-primary-content/80 mt-4 max-w-md text-lg">
+          <p className="text-base-content/70 mt-4 max-w-md text-lg">
             Skripte, riješeni kolokviji i materijali za ispite – na jednom mjestu.
           </p>
         </div>
@@ -24,12 +24,12 @@ function AuthShell({ title, subtitle, children }: { title: string; subtitle: str
             ['heart', 'Omiljene skripte', 'Spremite materijale na jedan popis'],
           ].map(([icon, t, d]) => (
             <li key={t} className="flex items-start gap-3">
-              <span className="bg-secondary/15 text-secondary rounded-lg p-2">
+              <span className="bg-primary/10 text-primary rounded-lg p-2">
                 <Icon name={icon as 'folder'} />
               </span>
               <span>
                 <span className="block font-semibold">{t}</span>
-                <span className="text-primary-content/70 text-sm">{d}</span>
+                <span className="text-base-content/60 text-sm">{d}</span>
               </span>
             </li>
           ))}

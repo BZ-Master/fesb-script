@@ -335,7 +335,7 @@ export default function ScriptDetailPage() {
                 </div>
               </div>
             )}
-            <a href={api.downloadUrl(script.id)} className="btn btn-secondary w-full" onClick={onDownload} download>
+            <a href={api.downloadUrl(script.id)} className="btn btn-primary w-full" onClick={onDownload} download>
               <Icon name="download" className="h-4 w-4" />
               Preuzmi
             </a>

@@ -144,7 +144,7 @@ export default function ScriptFormPage() {
             role="button"
             tabIndex={0}
             className={`rounded-box flex cursor-pointer flex-col items-center gap-2 border-2 border-dashed px-4 py-8 text-center transition-colors ${
-              dragOver ? 'border-secondary bg-secondary/10' : errors.file ? 'border-error' : 'border-base-300 hover:border-secondary'
+              dragOver ? 'border-primary bg-primary/5' : errors.file ? 'border-error' : 'border-base-300 hover:border-primary'
             }`}
           >
             <Icon name={file ? 'check' : 'upload'} className={`h-8 w-8 ${file ? 'text-success' : 'text-base-content/40'}`} />
